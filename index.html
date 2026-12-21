@@ -1,45 +1,338 @@
+
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Alice</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alice's Attic</title>
 <style>
+*{box-sizing:border-box}
+body{margin:0;background:#241711;color:#f5dfc9;font-family:Georgia,serif}
+button{font-family:Georgia,serif;cursor:pointer}
+.hidden{display:none!important}
 
-body {
+/* ENTRANCE */
+#entrance{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(#80513c,#21130f)}
+.doorframe{width:min(380px,94vw);padding:13px;background:#a77b51;border:7px ridge #d2a477;box-shadow:0 15px 40px #090504}
+.door{position:relative;min-height:490px;padding:35px 20px;overflow:hidden;border:7px ridge #9c6845;background:repeating-linear-gradient(90deg,#422116 0 12px,#603622 13px 22px,#75452c 23px 27px);box-shadow:inset 0 0 30px #170a06;transform-origin:left center;transition:transform 1.2s}
+.door:before{content:"";position:absolute;inset:20px;border:7px double #bd9066;box-shadow:inset 0 0 0 5px #42251a,inset 0 0 0 10px #a87850;pointer-events:none}
+.door:after{content:"";position:absolute;right:28px;top:52%;width:17px;height:17px;border-radius:50%;background:#e8b65f;box-shadow:0 0 8px #f4d18c;pointer-events:none}
+.door.open{transform:perspective(800px) rotateY(-72deg)}
+.doorContent{position:relative;z-index:3;text-align:center;padding-top:155px}
+.mainbtn{background:#e8c5a5;color:#48291f;border:3px ridge #9c6846;border-radius:7px;padding:12px 22px;font-size:17px}
+#passwordArea{margin-top:20px}
+#password{
+ display:block!important;position:relative!important;z-index:20!important;
+ width:190px!important;height:58px!important;margin:15px auto!important;
+ padding:8px!important;background:#fff!important;color:#111!important;
+ -webkit-text-fill-color:#111!important;caret-color:#111!important;
+ opacity:1!important;visibility:visible!important;
+ font-family:Arial,sans-serif!important;font-size:27px!important;
+ letter-spacing:5px!important;text-align:center!important;
+ border:3px solid #8b6042!important;border-radius:6px!important;
+}
+#passwordHint{color:#fff0dd;min-height:20px}
 
-  background: #d8cbb9;
+/* ATTIC */
+#attic{min-height:100vh;padding:12px;background:#291914}
+.room{position:relative;max-width:950px;min-height:690px;margin:auto;overflow:hidden;border:8px ridge #9c694a;background:repeating-linear-gradient(90deg,#573424 0 3px,#68402c 3px 6px);box-shadow:0 0 35px #000}
+.wall{position:absolute;inset:0 0 34%;background-color:#714c3b;background-image:radial-gradient(#c17a77 1px,transparent 2px),radial-gradient(#d5a28b 1px,transparent 2px);background-size:27px 27px,39px 39px;background-position:0 0,13px 15px}
+.floor{position:absolute;bottom:0;height:35%;width:100%;background:repeating-linear-gradient(0deg,#70452e 0 38px,#40271d 39px 42px);border-top:9px ridge #9b6846}
+.sign{position:absolute;top:12px;left:12px;background:#f0d2b2;color:#58362b;padding:12px;border:5px ridge #a97858;border-radius:10px;font-style:italic;z-index:5}
+.window{position:absolute;top:9%;left:37%;width:26%;height:34%;border:10px ridge #b58a69;border-radius:48% 48% 4px 4px;background:linear-gradient(#171b2d,#4b3843);box-shadow:inset 0 0 20px #e6a56b}
+.window:before{content:"";position:absolute;left:48%;height:100%;width:7px;background:#a77b5c}
+.window:after{content:"";position:absolute;top:48%;height:7px;width:100%;background:#a77b5c}
+.curtain{position:absolute;top:7%;height:39%;width:9%;background:repeating-linear-gradient(90deg,#eac9ad,#f4dfc8 9px,#cda98c 13px);border-radius:0 0 50% 50%;z-index:2}
+.c1{left:29%}.c2{right:29%}
+.rug{position:absolute;bottom:5%;left:22%;width:55%;height:24%;border:9px double #b98a72;border-radius:50%;background:repeating-linear-gradient(45deg,#79503f 0 10px,#9a6954 10px 20px)}
+.hotspot{position:absolute;z-index:4;border:0;background:transparent;color:#ffe1c1;text-shadow:2px 3px 3px #24100a;font-size:clamp(35px,7vw,65px);filter:drop-shadow(3px 5px 2px #24130e)}
+.hotspot:active{transform:scale(.92)}
+.hotspot small{display:block;font-size:12px;background:#4b2d24;color:#f8dfc7;border:1px solid #d5ad8b;border-radius:6px;padding:3px}
+#alice{left:42%;bottom:23%;font-size:76px}
+#bed{left:1%;bottom:19%}
+#phone{left:23%;bottom:43%}
+#record{left:57%;bottom:42%}
+#shelf{right:2%;top:5%}
+#stove{right:3%;bottom:21%}
+#teaTable{right:3%;bottom:3%}
+#blueCase{left:65%;bottom:19%}
+#blackCase{left:4%;top:5%;font-size:35px;opacity:.5}
+#dog{left:13%;bottom:12%;font-size:42px}
+#fawn{left:51%;bottom:18%;font-size:35px}
+#dialogue{position:relative;z-index:6;max-width:650px;margin:12px auto;background:#f1d2b5;color:#4a2c23;border:8px ridge #a87553;border-radius:12px;padding:15px 20px;min-height:88px;font-size:19px}
+#dialogue strong{display:block;color:#80503e;margin-bottom:5px}
 
-  font-family: Georgia, serif;
+/* POPUPS */
+#modal{position:fixed;inset:0;z-index:20;background:#100b0bef;display:flex;align-items:center;justify-content:center;padding:14px}
+.panel{width:min(540px,100%);max-height:88vh;overflow:auto;background:#f0dcc1;color:#4a2b21;border:8px ridge #a87553;border-radius:12px;padding:20px}
+.panel h2{margin-top:0;color:#754633}
+.panel button{background:#79503d;color:#fff0dd;border:2px solid #b68b68;border-radius:7px;padding:10px;margin:4px}
+.panel button.selected{background:#bd806e;border-color:#603a2d}
+.panel label{display:block;margin:12px 0;font-size:17px}
+.panel input{accent-color:#87503e}
+.close{float:right;background:#4c2b21!important}
+.order{background:#e2c6a5;padding:12px;border-radius:8px;margin:12px 0}
+#musicBar{position:fixed;bottom:8px;right:8px;z-index:15}
+#musicBar button{background:#f0d4b8;color:#4a2b21;border:2px solid #9a6a4b;border-radius:30px;padding:10px}
+#musicFrame{position:fixed;width:1px;height:1px;opacity:.01;pointer-events:none;bottom:0;left:0}
+@media(max-width:550px){.room{min-height:570px}.hotspot{font-size:43px}#alice{font-size:65px}.window{height:30%}}
+</style>
+</head>
+<body>
 
-  display: flex;
+<!-- WOODEN DOOR -->
+<section id="entrance">
+ <div class="doorframe">
+  <div class="door" id="door">
+   <div class="doorContent">
+    <button class="mainbtn" onclick="knock()">Knock</button>
+    <div id="passwordArea" class="hidden">
+     <p>Someone's coming…</p>
+     <input id="password" type="text" inputmode="numeric" maxlength="4" placeholder="Enter code" autocomplete="off">
+     <button class="mainbtn" onclick="enterAttic()">Enter</button>
+     <p id="passwordHint"></p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
 
-  justify-content: center;
+<!-- ATTIC ROOM -->
+<section id="attic" class="hidden">
+ <div class="room">
+  <div class="wall"></div><div class="floor"></div>
+  <div class="sign">Alice's Attic</div>
+  <div class="window"></div><div class="curtain c1"></div><div class="curtain c2"></div><div class="rug"></div>
 
-  align-items: center;
+  <button class="hotspot" id="bed" onclick="say('Alice','A little place to rest. ♡')">🛏️<small>Bed</small></button>
+  <button class="hotspot" id="phone" onclick="openPhone()">☎️<small>Telephone</small></button>
+  <button class="hotspot" id="record" onclick="startMusic()">🎶<small>Record player</small></button>
+  <button class="hotspot" id="shelf" onclick="say('Alice','Stories, photographs and little treasures. ♡')">📚<small>Bookshelf</small></button>
+  <button class="hotspot" id="stove" onclick="say('Alice','It is lovely and warm in here.')">🔥<small>Stove</small></button>
+  <button class="hotspot" id="teaTable" onclick="openTea()">☕<small>Make a drink</small></button>
+  <button class="hotspot" id="blueCase" onclick="openGifts()">🧳<small>Little keepsakes</small></button>
+  <button class="hotspot" id="blackCase" onclick="badMemories()">🧳<small>Hidden</small></button>
+  <button class="hotspot" id="alice" onclick="say('Alice','Welcome home. ♡')">👧</button>
+  <button class="hotspot" id="dog" onclick="say('Alice','That is my lovely little dog. ♡')">🐕</button>
+  <button class="hotspot" id="fawn" onclick="say('Alice','A tiny friend from the forest. ♡')">🦌</button>
+ </div>
+ <div id="dialogue"><strong>Alice</strong><span id="dialogueText">Welcome home. I've been waiting for you. ♡</span></div>
+</section>
 
-  min-height: 100vh;
+<div id="musicBar" class="hidden"><button onclick="toggleMusic()" id="musicButton">♫ Pause music</button></div>
+<iframe id="musicFrame" title="Background music" allow="autoplay; encrypted-media"></iframe>
 
-  margin: 0;
+<div id="modal" class="hidden" onclick="outsideClose(event)">
+ <div class="panel">
+  <button class="close" onclick="closeModal()">✕</button>
+  <div id="panelContent"></div>
+ </div>
+</div>
 
-  color: #49372e;
+<script>
+let knocks=0;
+let musicStarted=false;
+let musicPlaying=false;
+let teaChoice="Tea";
+let audioContext=null;
 
+function audio(){
+ if(!audioContext){
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(AC)audioContext=new AC();
+ }
+ if(audioContext&&audioContext.state==="suspended")audioContext.resume();
+ return audioContext;
+}
+function tone(freq,duration,volume=.12,type="sine",delay=0){
+ const ctx=audio();if(!ctx)return;
+ const start=ctx.currentTime+delay;
+ const osc=ctx.createOscillator(),gain=ctx.createGain();
+ osc.type=type;osc.frequency.setValueAtTime(freq,start);
+ gain.gain.setValueAtTime(.001,start);
+ gain.gain.exponentialRampToValueAtTime(volume,start+.015);
+ gain.gain.exponentialRampToValueAtTime(.001,start+duration);
+ osc.connect(gain);gain.connect(ctx.destination);
+ osc.start(start);osc.stop(start+duration+.03);
+}
+function knockSound(){tone(95,.12,.28,"triangle");tone(65,.16,.17,"sine",.03)}
+function kettleSound(){
+ const ctx=audio();if(!ctx)return;
+ const length=ctx.sampleRate*2;
+ const buffer=ctx.createBuffer(1,length,ctx.sampleRate);
+ const data=buffer.getChannelData(0);
+ for(let i=0;i<length;i++){
+  const t=i/ctx.sampleRate;
+  data[i]=(Math.random()*2-1)*(.025+Math.pow(Math.sin(t*19),8)*.1);
+ }
+ const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+ source.buffer=buffer;filter.type="lowpass";filter.frequency.value=950;
+ gain.gain.setValueAtTime(.001,ctx.currentTime);
+ gain.gain.linearRampToValueAtTime(.35,ctx.currentTime+.25);
+ gain.gain.linearRampToValueAtTime(.001,ctx.currentTime+2);
+ source.connect(filter);filter.connect(gain);gain.connect(ctx.destination);source.start();
+}
+function pourSound(){tone(700,.35,.035);tone(900,.3,.025,"sine",.18);tone(620,.35,.025,"sine",.38)}
+function cupSound(){tone(1050,.09,.09);tone(780,.15,.07,"sine",.09)}
+function stirSound(){for(let i=0;i<5;i++)tone(550+i*30,.12,.025,"sine",i*.15)}
+
+function knock(){
+ audio();knocks++;knockSound();
+ document.getElementById("door").animate(
+  [{transform:"translateX(0)"},{transform:"translateX(-3px)"},{transform:"translateX(3px)"},{transform:"translateX(0)"}],
+  {duration:230}
+ );
+ if(knocks>=3){
+  document.getElementById("passwordArea").classList.remove("hidden");
+  document.getElementById("password").focus();
+ }
 }
 
-.room { text-align: center; }
+const pw=document.getElementById("password");
+pw.addEventListener("input",function(){
+ this.value=this.value.replace(/[^0-9]/g,"").slice(0,4);
+});
+pw.addEventListener("keydown",e=>{if(e.key==="Enter")enterAttic()});
 
-.door {
+function enterAttic(){
+ const field=document.getElementById("password");
+ if(field.value.trim()!=="8976"){
+  document.getElementById("passwordHint").textContent="Not quite. Try again.";
+  field.value="";
+  field.focus();
+  return;
+ }
+ document.getElementById("door").classList.add("open");
+ setTimeout(()=>{
+  document.getElementById("entrance").classList.add("hidden");
+  document.getElementById("attic").classList.remove("hidden");
+  window.scrollTo(0,0);
+  say("Alice","Welcome home. I've been waiting for you. ♡");
+ },1100);
+}
 
-  width: 190px;
+function say(name,message){
+ document.getElementById("dialogue").innerHTML="<strong>"+name+"</strong><span id='dialogueText'></span>";
+ document.getElementById("dialogueText").textContent=message;
+}
+function showModal(html){
+ document.getElementById("panelContent").innerHTML=html;
+ document.getElementById("modal").classList.remove("hidden");
+}
+function closeModal(){document.getElementById("modal").classList.add("hidden")}
+function outsideClose(e){if(e.target.id==="modal")closeModal()}
 
-  height: 310px;
+/* BACKGROUND MUSIC */
+function startMusic(){
+ if(!musicStarted){
+  document.getElementById("musicFrame").src=
+  "https://www.youtube-nocookie.com/embed/gjQYccvHRlM?autoplay=1&playsinline=1&loop=1&playlist=gjQYccvHRlM&enablejsapi=1";
+  musicStarted=true;
+ }else if(!musicPlaying){
+  document.getElementById("musicFrame").contentWindow.postMessage(
+   JSON.stringify({event:"command",func:"playVideo",args:[]}),"*");
+ }
+ musicPlaying=true;
+ document.getElementById("musicBar").classList.remove("hidden");
+ document.getElementById("musicButton").textContent="♫ Pause music";
+ say("Alice","A little music for our evening. ♡");
+}
+function toggleMusic(){
+ if(!musicStarted)return;
+ musicPlaying=!musicPlaying;
+ document.getElementById("musicFrame").contentWindow.postMessage(
+  JSON.stringify({event:"command",func:musicPlaying?"playVideo":"pauseVideo",args:[]}),"*");
+ document.getElementById("musicButton").textContent=musicPlaying?"♫ Pause music":"♫ Play music";
+}
 
-  background: #79513d;
+/* TELEPHONE */
+function openPhone(){
+ showModal(`<h2>A little message</h2>
+ <p>Remember, I always love you. ♡</p>
+ <button onclick="playPhoneSong()">Play Summertime Sadness ♫</button>
+ <div id="phoneStatus">A song just for you.</div>`);
+}
+function playPhoneSong(){
+ document.getElementById("phoneStatus").innerHTML=
+ `<iframe width="100%" height="180" src="https://www.youtube-nocookie.com/embed/QpqWGyWFXGo?autoplay=1&playsinline=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+}
 
-  border: 12px solid #4937
+/* BLUE SUITCASE */
+function openGifts(){
+ showModal(`<h2>Little keepsakes</h2>
+ <p>Choose a little something to take with you. ♡</p>
+ <button onclick="gift('An angel')">Angel</button>
+ <button onclick="gift('A lipstick')">Lipstick</button>
+ <button onclick="gift('A teddy bear')">Teddy bear</button>
+ <button onclick="gift('A little painting')">Little painting</button>
+ <p id="giftMessage">Each little treasure holds a memory.</p>`);
+}
+function gift(item){
+ document.getElementById("giftMessage").textContent="You chose "+item+". Keep it close. ♡";
+ say("Alice","I hope this little keepsake makes you smile. ♡");
+}
+
+/* HIDDEN BLACK SUITCASE */
+function badMemories(){
+ showModal(`<h2>The things we hide</h2>
+ <p>Some memories are kept in the dark.</p>
+ <blockquote>“Some things are better left forgotten.”</blockquote>
+ <p>Not every memory needs to be opened.</p>`);
+}
+
+/* TEA TABLE */
+function openTea(){
+ showModal(`<h2>A little something warm</h2>
+ <p>What would you like?</p>
+ <h3>Choose your drink</h3>
+ <button id="drinkTea" class="selected" onclick="chooseDrink('Tea',this)">Tea</button>
+ <button id="drinkChoc" onclick="chooseDrink('Hot chocolate',this)">Hot chocolate</button>
+ <h3>How much sugar?</h3>
+ <label><input type="radio" name="sugar" value="0"> None</label>
+ <label><input type="radio" name="sugar" value="1"> 1 spoon</label>
+ <label><input type="radio" name="sugar" value="2" checked> 2 spoons</label>
+ <label><input type="radio" name="sugar" value="3"> 3 spoons</label>
+ <h3>Choose a decoration</h3>
+ <label><input type="radio" name="decor" value="Cinnamon" checked> Cinnamon</label>
+ <label><input type="radio" name="decor" value="Marshmallows"> Marshmallows</label>
+ <label><input type="radio" name="decor" value="Whipped cream"> Whipped cream</label>
+ <label><input type="radio" name="decor" value="Chocolate sprinkles"> Chocolate sprinkles</label>
+ <h3>Pick a biscuit</h3>
+ <label><input type="radio" name="biscuit" value="Heart-shaped biscuit" checked> Heart-shaped biscuit</label>
+ <label><input type="radio" name="biscuit" value="Chocolate chip cookie"> Chocolate chip cookie</label>
+ <label><input type="radio" name="biscuit" value="Shortbread"> Shortbread</label>
+ <label><input type="radio" name="biscuit" value="Ginger biscuit"> Ginger biscuit</label>
+ <div class="order"><strong>Your little order</strong><p id="orderText">2 spoons · Cinnamon · Heart-shaped biscuit</p></div>
+ <button onclick="serveDrink()">Serve my drink ♡</button>`);
+ document.querySelectorAll("#panel input").forEach(i=>i.addEventListener("change",updateOrder));
+}
+function chooseDrink(drink,button){
+ teaChoice=drink;
+ document.querySelectorAll("#drinkTea,#drinkChoc").forEach(b=>b.classList.remove("selected"));
+ button.classList.add("selected");
+}
+function updateOrder(){
+ const sugar=document.querySelector('input[name="sugar"]:checked').value;
+ const decor=document.querySelector('input[name="decor"]:checked').value;
+ const biscuit=document.querySelector('input[name="biscuit"]:checked').value;
+ document.getElementById("orderText").textContent=
+ (sugar==="0"?"No sugar":sugar+" spoon(s) of sugar")+" · "+decor+" · "+biscuit;
+}
+function serveDrink(){
+ const sugar=document.querySelector('input[name="sugar"]:checked').value;
+ const decor=document.querySelector('input[name="decor"]:checked').value;
+ const biscuit=document.querySelector('input[name="biscuit"]:checked').value;
+ if(teaChoice==="Tea"){
+  kettleSound();
+  setTimeout(pourSound,1100);
+ }else{
+  tone(350,.3,.035,"sine");
+  setTimeout(stirSound,300);
+ }
+ setTimeout(cupSound,1700);
+ closeModal();
+ say("Alice","Your "+teaChoice.toLowerCase()+" is ready! "+decor+" and "+biscuit.toLowerCase()+" — just for you. ♡");
+}
+</script>
+</body>
+</html>
